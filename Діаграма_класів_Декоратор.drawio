@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="decorator-array" name="Decorator - NumberArray">
+    <mxGraphModel dx="1950" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="10" value="&lt;b&gt;Form1 (Client)&lt;/b&gt;&lt;hr/&gt;- baseNumberArray: NumberArray&lt;hr/&gt;- ExecuteDecoratedDisplay(): void&#10;- RenderVisualData(text: string, nums: double[]): void&#10;- btnApplyManual_Click(sender, e): void&#10;- btnGenerateRandom_Click(sender, e): void" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="90" y="105" width="490" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&#10;INumberArray&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ GetNumbers(): double[]&#10;+ FormatContent(): string&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="920" y="105" width="540" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;NumberArray&lt;/b&gt;&lt;hr/&gt;- numbers: double[]&lt;hr/&gt;+ NumberArray(sourceNumbers: double[])&#10;+ CreateRandom(length: int, min: int, max: int): NumberArray&#10;+ ParseFromText(input: string): NumberArray&#10;+ GetNumbers(): double[]&#10;+ FormatContent(): string&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="190" y="445" width="550" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&#10;NumberArrayDecorator&lt;/b&gt;&lt;hr/&gt;# wrappedComponent: INumberArray&lt;hr/&gt;# NumberArrayDecorator(component: INumberArray)&#10;+ GetNumbers(): double[]&#10;+ FormatContent(): string&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="445" width="560" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;ConsoleDisplayDecorator&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ ConsoleDisplayDecorator(comp: INumberArray)&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="85" y="855" width="425" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;VisualDisplayDecorator&lt;/b&gt;&lt;hr/&gt;- visualRenderCallback: Action&amp;lt;string, double[]&amp;gt;&lt;hr/&gt;+ VisualDisplayDecorator(comp, callback)&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="535" y="855" width="425" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;SortedArrayDecorator&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ SortedArrayDecorator(comp: INumberArray)&#10;+ GetNumbers(): double[]&#10;+ FormatContent(): string&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="985" y="855" width="425" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;IndexedViewDecorator&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ IndexedViewDecorator(comp: INumberArray)&#10;+ FormatContent(): string&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="855" width="425" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;StatisticsDecorator&lt;/b&gt;&lt;hr/&gt;&lt;hr/&gt;+ StatisticsDecorator(comp: INumberArray)&#10;+ FormatContent(): string&#10;+ Display(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1885" y="855" width="425" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Uses" style="endArrow=open;endSize=12;dashed=1;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="10" target="11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="21" value="Creates" style="endArrow=open;endSize=12;dashed=1;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="10" target="12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="22" value="Implements" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="12" target="11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="23" value="Implements" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="13" target="11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="24" value="wrappedComponent (Aggregation)" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=open;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="13" target="11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="25" value="Extends" style="endArrow=block;endFill=0;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="14" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="26" value="Extends" style="endArrow=block;endFill=0;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="15" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="27" value="Extends" style="endArrow=block;endFill=0;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="16" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="28" value="Extends" style="endArrow=block;endFill=0;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="17" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="29" value="Extends" style="endArrow=block;endFill=0;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="18" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
